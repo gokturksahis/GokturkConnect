@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D93BF464A809086AC77FE94 /* GokturkConnect.icns in Resources */ = {isa = PBXBuildFile; fileRef = 09560E3FB7FDEF43DEC4C9A7 /* GokturkConnect.icns */; };
+		10CA55540B84BD07B22AE744 /* Webcam.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7018929D65B2E541A79DD76 /* Webcam.swift */; };
+		1438F546C89D423B403AC6E2 /* CameraOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAADE2F10543731C05936F99 /* CameraOutput.swift */; };
+		23E473D8AB415B103B16474E /* Video.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48571E40D1DB4EE17395AC94 /* Video.swift */; };
+		32599E613F4C43FAE1B02958 /* Detail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C77AA196EDD8489C0884276 /* Detail.swift */; };
+		82A02164D4C37BF972BB7805 /* Communications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5E20EAAFE7A74270575012 /* Communications.swift */; };
+		A0280540DBDF5E62E8FFC90D /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7440FFDDA7F937838C5D3574 /* Remote.swift */; };
+		A42F1DEAC6E53B3E2952A6D3 /* Mirror.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CC8FC1B00D581467708F7D /* Mirror.swift */; };
+		AB96E90C68E58EF077B13994 /* Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39B402FD55FBE1A53E47C37 /* Client.swift */; };
+		AFA3F00DEB1C1663693DB795 /* RemoteConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B173A6A27BE471399EDB0DB1 /* RemoteConnection.swift */; };
+		C1EA8660873FEF09014E8D4F /* Inbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0661D59E4525A91C2C8E2F /* Inbox.swift */; };
+		C71B57D4C742131470169D16 /* Calls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B77CA2C4724859E21321ABC /* Calls.swift */; };
+		D661FD9CAE8F02AAFA90AE8D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1A26C4747322AAE49C1C5DD2 /* Localizable.strings */; };
+		D85FD01277C830AD4C1315C6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CAA407713ED5F588A496405A /* InfoPlist.strings */; };
+		E8D5382CEE115D4892A3BA76 /* DeviceJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A46A6F09A07F2428291F8D9 /* DeviceJournal.swift */; };
+		F07B4BCB8265B0687A4D9F8B /* GokturkConnect.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0A1A00B78A0D0336A186BC /* GokturkConnect.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		09560E3FB7FDEF43DEC4C9A7 /* GokturkConnect.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = GokturkConnect.icns; sourceTree = "<group>"; };
+		0C5E20EAAFE7A74270575012 /* Communications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Communications.swift; sourceTree = "<group>"; };
+		10CC8FC1B00D581467708F7D /* Mirror.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mirror.swift; sourceTree = "<group>"; };
+		2EAD2DE529EF093904E82C8D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		391A1C8B3759BB7E3E938876 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3A46A6F09A07F2428291F8D9 /* DeviceJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceJournal.swift; sourceTree = "<group>"; };
+		48571E40D1DB4EE17395AC94 /* Video.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Video.swift; sourceTree = "<group>"; };
+		64205759EF048153EF537503 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7440FFDDA7F937838C5D3574 /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
+		7C77AA196EDD8489C0884276 /* Detail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Detail.swift; sourceTree = "<group>"; };
+		965F885D1E9329B7F9811166 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		986F0129413D0CA57E72DDE9 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9B77CA2C4724859E21321ABC /* Calls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calls.swift; sourceTree = "<group>"; };
+		B173A6A27BE471399EDB0DB1 /* RemoteConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConnection.swift; sourceTree = "<group>"; };
+		BAADE2F10543731C05936F99 /* CameraOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraOutput.swift; sourceTree = "<group>"; };
+		DB0A1A00B78A0D0336A186BC /* GokturkConnect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GokturkConnect.swift; sourceTree = "<group>"; };
+		E39B402FD55FBE1A53E47C37 /* Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client.swift; sourceTree = "<group>"; };
+		E5BD5F827FCCD23E26317FCE /* GokturkConnect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GokturkConnect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7018929D65B2E541A79DD76 /* Webcam.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Webcam.swift; sourceTree = "<group>"; };
+		EF0661D59E4525A91C2C8E2F /* Inbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inbox.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		152E353090BE8EA7C00C00BF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9B77CA2C4724859E21321ABC /* Calls.swift */,
+				BAADE2F10543731C05936F99 /* CameraOutput.swift */,
+				E39B402FD55FBE1A53E47C37 /* Client.swift */,
+				0C5E20EAAFE7A74270575012 /* Communications.swift */,
+				7C77AA196EDD8489C0884276 /* Detail.swift */,
+				3A46A6F09A07F2428291F8D9 /* DeviceJournal.swift */,
+				09560E3FB7FDEF43DEC4C9A7 /* GokturkConnect.icns */,
+				DB0A1A00B78A0D0336A186BC /* GokturkConnect.swift */,
+				EF0661D59E4525A91C2C8E2F /* Inbox.swift */,
+				2EAD2DE529EF093904E82C8D /* Info.plist */,
+				10CC8FC1B00D581467708F7D /* Mirror.swift */,
+				7440FFDDA7F937838C5D3574 /* Remote.swift */,
+				B173A6A27BE471399EDB0DB1 /* RemoteConnection.swift */,
+				48571E40D1DB4EE17395AC94 /* Video.swift */,
+				E7018929D65B2E541A79DD76 /* Webcam.swift */,
+				CAA407713ED5F588A496405A /* InfoPlist.strings */,
+				1A26C4747322AAE49C1C5DD2 /* Localizable.strings */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8D424ADC82D6CC2E123A9305 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5BD5F827FCCD23E26317FCE /* GokturkConnect.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8FEA8116587DF99E665097BE = {
+			isa = PBXGroup;
+			children = (
+				152E353090BE8EA7C00C00BF /* App */,
+				8D424ADC82D6CC2E123A9305 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CADDBC4A607F341D2F334757 /* GokturkConnect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90DD0449D71469D73656861D /* Build configuration list for PBXNativeTarget "GokturkConnect" */;
+			buildPhases = (
+				ED1DA54DE6D45AE1C2E4C1C0 /* Compile pinned NectarLink engine */,
+				0FB705E3653460FAD427BFA6 /* Sources */,
+				66E3C798D6CC01DD9B8A84B2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GokturkConnect;
+			packageProductDependencies = (
+			);
+			productName = GokturkConnect;
+			productReference = E5BD5F827FCCD23E26317FCE /* GokturkConnect.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4894930157DD5DD81A2CFB61 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CADDBC4A607F341D2F334757 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = B2312FCCAFA86B4D20EC40FE /* Build configuration list for PBXProject "GokturkConnect" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				tr,
+			);
+			mainGroup = 8FEA8116587DF99E665097BE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8D424ADC82D6CC2E123A9305 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CADDBC4A607F341D2F334757 /* GokturkConnect */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		66E3C798D6CC01DD9B8A84B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D93BF464A809086AC77FE94 /* GokturkConnect.icns in Resources */,
+				D85FD01277C830AD4C1315C6 /* InfoPlist.strings in Resources */,
+				D661FD9CAE8F02AAFA90AE8D /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		ED1DA54DE6D45AE1C2E4C1C0 /* Compile pinned NectarLink engine */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Compile pinned NectarLink engine";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"$SRCROOT/scripts/core.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0FB705E3653460FAD427BFA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C71B57D4C742131470169D16 /* Calls.swift in Sources */,
+				1438F546C89D423B403AC6E2 /* CameraOutput.swift in Sources */,
+				AB96E90C68E58EF077B13994 /* Client.swift in Sources */,
+				82A02164D4C37BF972BB7805 /* Communications.swift in Sources */,
+				32599E613F4C43FAE1B02958 /* Detail.swift in Sources */,
+				E8D5382CEE115D4892A3BA76 /* DeviceJournal.swift in Sources */,
+				F07B4BCB8265B0687A4D9F8B /* GokturkConnect.swift in Sources */,
+				C1EA8660873FEF09014E8D4F /* Inbox.swift in Sources */,
+				A42F1DEAC6E53B3E2952A6D3 /* Mirror.swift in Sources */,
+				A0280540DBDF5E62E8FFC90D /* Remote.swift in Sources */,
+				AFA3F00DEB1C1663693DB795 /* RemoteConnection.swift in Sources */,
+				23E473D8AB415B103B16474E /* Video.swift in Sources */,
+				10CA55540B84BD07B22AE744 /* Webcam.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		1A26C4747322AAE49C1C5DD2 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				965F885D1E9329B7F9811166 /* en */,
+				986F0129413D0CA57E72DDE9 /* tr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		CAA407713ED5F588A496405A /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				64205759EF048153EF537503 /* en */,
+				391A1C8B3759BB7E3E938876 /* tr */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		386E7CEAFCBD2DE7074A4A18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		47F135097DCD1BB6B87A79CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		96CA9CC981FC3522C6687B12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)";
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = "-lgokturk";
+				PRODUCT_BUNDLE_IDENTIFIER = local.gokturkconnect.mac;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Bridge/Gokturk.h;
+			};
+			name = Debug;
+		};
+		C1F695C1531D27FE23B26AD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)";
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = "-lgokturk";
+				PRODUCT_BUNDLE_IDENTIFIER = local.gokturkconnect.mac;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Bridge/Gokturk.h;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		90DD0449D71469D73656861D /* Build configuration list for PBXNativeTarget "GokturkConnect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				96CA9CC981FC3522C6687B12 /* Debug */,
+				C1F695C1531D27FE23B26AD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B2312FCCAFA86B4D20EC40FE /* Build configuration list for PBXProject "GokturkConnect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F135097DCD1BB6B87A79CA /* Debug */,
+				386E7CEAFCBD2DE7074A4A18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4894930157DD5DD81A2CFB61 /* Project object */;
+}

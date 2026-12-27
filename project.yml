@@ -1,0 +1,40 @@
+name: GokturkConnect
+options:
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  CODE_SIGN_IDENTITY: "-"
+  CODE_SIGN_STYLE: Manual
+  ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  GokturkConnect:
+    platform: macOS
+    type: application
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleIconFile: GokturkConnect.icns
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSLocalNetworkUsageDescription: Discover and connect to your paired devices.
+        NSBonjourServices: ["_nectarlink._udp"]
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.gokturkconnect.mac
+      SWIFT_OBJC_BRIDGING_HEADER: Bridge/Gokturk.h
+      LIBRARY_SEARCH_PATHS: $(BUILT_PRODUCTS_DIR)
+      OTHER_LDFLAGS: -lgokturk
+      LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+      MARKETING_VERSION: "0.1.0"
+      CURRENT_PROJECT_VERSION: "1"
+    preBuildScripts:
+      - name: Compile pinned NectarLink engine
+        script: bash "$SRCROOT/scripts/core.sh"
+        basedOnDependencyAnalysis: false
+schemes:
+  GokturkConnect:
+    build:
+      targets:
+        GokturkConnect: all

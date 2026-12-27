@@ -1,0 +1,111 @@
+import CoreMediaIO
+import VideoToolbox
+import Foundation
+import AVFoundation
+
+// The output stream is the writable side of the installed OBS camera extension.
+// Never pick a default physical camera or a different virtual device by index.
+final class CameraOutput: @unchecked Sendable {
+    private let device: CMIODeviceID
+    private let stream: CMIOStreamID
+    private let bufferQueue: CMSimpleQueue
+    private let lock = NSLock()
+    private var active = true
+    private var decoder: VTDecompressionSession?
+    private var currentFormat: CMVideoFormatDescription?
+    private var delivered = false
+    private let firstFrame: @Sendable () -> Void
+    private let preview: AVSampleBufferVideoRenderer?
+
+    private static func ids(_ object: CMIOObjectID,_ property: Int) -> [CMIOObjectID] {
+        var address = CMIOObjectPropertyAddress(mSelector:UInt32(property),mScope:UInt32(kCMIOObjectPropertyScopeGlobal),mElement:0)
+        var size: UInt32 = 0
+        guard CMIOObjectGetPropertyDataSize(object,&address,0,nil,&size) == 0,size > 0 else { return [] }
+        var values = [CMIOObjectID](repeating:0,count:Int(size)/4)
+        var used: UInt32 = 0
+        guard CMIOObjectGetPropertyData(object,&address,0,nil,size,&used,&values) == 0 else { return [] }
+        return Array(values.prefix(Int(used)/4))
+    }
+    static func endpoint() -> (CMIODeviceID,CMIOStreamID)? {
+        for device in ids(CMIOObjectID(kCMIOObjectSystemObject),kCMIOHardwarePropertyDevices) {
+            var address = CMIOObjectPropertyAddress(mSelector:UInt32(kCMIODevicePropertyDeviceUID),mScope:UInt32(kCMIOObjectPropertyScopeGlobal),mElement:0)
+            var used: UInt32 = 0
+            var uid: Unmanaged<CFString>?
+            guard CMIOObjectGetPropertyData(device,&address,0,nil,UInt32(MemoryLayout.size(ofValue:uid)),&used,&uid) == 0,
+                  let uid, (uid.takeRetainedValue() as String).uppercased() == "7626645E-4425-469E-9D8B-97E0FA59AC75" else { continue }
+            for stream in ids(device,kCMIODevicePropertyStreams) {
+                address.mSelector = UInt32(kCMIOStreamPropertyDirection)
+                var direction: UInt32 = 1
+                if CMIOObjectGetPropertyData(stream,&address,0,nil,4,&used,&direction) == 0, direction == 0 {
+                    return (device,stream)
+                }
+            }
+        }
+        return nil
+    }
+    init?(preview: AVSampleBufferVideoRenderer? = nil,firstFrame: @escaping @Sendable () -> Void) {
+        guard let (device,stream) = Self.endpoint() else { return nil }
+        var queue: Unmanaged<CMSimpleQueue>?
+        guard CMIOStreamCopyBufferQueue(stream,{ _,_,_ in },nil,&queue) == 0,let queue else { return nil }
+        bufferQueue = queue.takeRetainedValue()
+        guard CMIODeviceStartStream(device,stream) == 0 else { return nil }
+        self.device = device
+        self.stream = stream
+        self.firstFrame = firstFrame
+        self.preview = preview
+    }
+    func stop() {
+        lock.withLock {
+            guard active else { return }
+            active = false
+            CMIODeviceStopStream(device,stream)
+        }
+    }
+    deinit {
+        stop()
+        if let decoder { VTDecompressionSessionInvalidate(decoder) }
+    }
+    // Called only by the corresponding VideoPipe's serial decode queue.
+    func decode(_ sample: CMSampleBuffer) -> Bool {
+        guard let format = sample.formatDescription else { return false }
+        if currentFormat !== format || decoder == nil {
+            if let decoder { VTDecompressionSessionInvalidate(decoder) }
+            decoder = nil
+            let attributes: [CFString:Any] = [
+                kCVPixelBufferPixelFormatTypeKey:kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
+                kCVPixelBufferIOSurfacePropertiesKey:[:] as [String:Any]
+            ]
+            guard VTDecompressionSessionCreate(allocator:nil,formatDescription:format,decoderSpecification:nil,
+                    imageBufferAttributes:attributes as CFDictionary,outputCallback:nil,decompressionSessionOut:&decoder) == noErr else { return false }
+            currentFormat = format
+        }
+        guard let decoder else { return false }
+        return VTDecompressionSessionDecodeFrame(decoder,sampleBuffer:sample,flags:[],infoFlagsOut:nil) {
+            [weak self] result,_,image,pts,_ in
+            guard result == noErr,let image else { return }
+            self?.publish(image,pts)
+        } == noErr
+    }
+    private func publish(_ image: CVPixelBuffer,_ pts: CMTime) {
+        var format: CMVideoFormatDescription?
+        var sample: CMSampleBuffer?
+        var time = CMSampleTimingInfo(duration:CMTime(value:1,timescale:30),presentationTimeStamp:pts,decodeTimeStamp:.invalid)
+        guard CMVideoFormatDescriptionCreateForImageBuffer(allocator:nil,imageBuffer:image,formatDescriptionOut:&format) == 0,
+              let format,CMSampleBufferCreateReadyWithImageBuffer(allocator:nil,imageBuffer:image,formatDescription:format,
+                sampleTiming:&time,sampleBufferOut:&sample) == 0,let sample else { return }
+        lock.withLock {
+            guard active else { return }
+            if let preview,preview.isReadyForMoreMediaData {
+                preview.enqueue(sample)
+            }
+            guard CMSimpleQueueGetCount(bufferQueue) < CMSimpleQueueGetCapacity(bufferQueue) else { return }
+            let retained = Unmanaged.passRetained(sample)
+            if CMSimpleQueueEnqueue(bufferQueue,element:retained.toOpaque()) != 0 {
+                retained.release()
+            } else if !delivered {
+                delivered = true
+                firstFrame()
+            }
+        }
+    }
+}
