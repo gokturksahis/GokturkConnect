@@ -1,0 +1,53 @@
+name: macOS
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Use runner Xcode and repository Rust toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          cmake --version
+          python3 --version
+          rustup toolchain install --profile minimal --no-self-update --no-update
+          rustup show active-toolchain
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          rustc --version
+
+      - name: Initialize pinned sources and locked dependencies
+        run: |
+          bash scripts/prepare.sh
+          cargo fetch --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+
+      - name: Run Rust tests, native Debug build and synthetic Swift tests
+        run: env -u TEST_FINDER_MOUNT TEST_OBS_CAMERA=0 bash scripts/test.sh
+
+      - name: Build universal Release app for verification only
+        run: CONFIGURATION=Release ARCHS="arm64 x86_64" bash scripts/build.sh
+
+      - name: Verify app signature, both architecture slices and property lists
+        run: |
+          app=build/Build/Products/Release/GokturkConnect.app/Contents
+          codesign --verify --deep --strict "${app%/Contents}"
+          for binary in "$app/MacOS/GokturkConnect" "$app/Frameworks/libgokturk.dylib"; do
+            archs=$(lipo -archs "$binary")
+            grep -qw arm64 <<< "$archs"
+            grep -qw x86_64 <<< "$archs"
+          done
+          plutil -lint "$app/Info.plist" App/*.lproj/*.strings

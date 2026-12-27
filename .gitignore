@@ -1,8 +1,10 @@
 # Only expose project inputs by default. Review new file types before adding.
 *
 !/.gitignore
-# Hold back the workflow that uploads the incomplete DMG on push and PR.
-/.github/workflows/macos.yml
+# Expose only the build/test workflow.
+!/.github/
+!/.github/workflows/
+!/.github/workflows/macos.yml
 !/App/
 !/App/*.swift
 !/App/Info.plist

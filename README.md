@@ -119,6 +119,20 @@ Source pins: `upstream.rev`, `rust-toolchain.toml`, `Cargo.lock` and the
 upstream mDNS patch. This pins sources, not identical Xcode, SDK, signature
 or disk image bytes. Run `bash scripts/prepare.sh` before direct Cargo commands.
 
+## GitHub Actions
+
+The **macOS** workflow runs on pushes to `main`, pull requests and manual
+dispatch. It uses hosted `macos-26`, `/Applications/Xcode.app` and the
+Rust version in `rust-toolchain.toml`. It prepares the pinned upstream tree
+before fetching locked dependencies, runs `scripts/test.sh` (local test
+nodes, Debug build and synthetic Swift fixtures), then checks a universal
+Release build for both architecture slices, ad hoc signing and plist syntax.
+The optional Finder mount and OBS camera tests are disabled.
+
+CI has read-only repository access and does not package or upload binaries
+or create releases. A passing build does not validate source completeness
+or dependency license coverage.
+
 ## Distribution
 
 Treat the DMG as a local build. Its `Source/` snapshot is incomplete:
