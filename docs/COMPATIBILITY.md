@@ -1,8 +1,10 @@
 # Compatibility matrix
 
 Target: official Android NectarLink corresponding to pinned 0.1.7 sources.
-**Only the webcam path below has been checked with live phone video.** “Implemented” means code is
-wired to real core APIs, not a release qualification.
+The developer has tested GokturkConnect on his Android phone. The exact model,
+Android version and per-feature scope of that testing aren’t documented.
+[PROGRESS](../PROGRESS.md) records a live webcam check. “Implemented” means
+code is wired to real core APIs, not a release qualification.
 
 | Area | Implemented | Limits |
 |---|---|---|

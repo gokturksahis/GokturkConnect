@@ -1,8 +1,10 @@
 # GokturkConnect
 
 Independent native macOS client for the official NectarLink Android app.
-**Development build.** Two local NectarLink nodes have been exercised; an
-Android APK interoperability run is still needed. See [PROGRESS](PROGRESS.md)
+**Development build.** Göktürk, the developer, has tested GokturkConnect on
+his Android phone. The exact model, Android version and per-feature scope
+of that testing aren’t documented. Automated integration tests use two local
+NectarLink nodes. See [PROGRESS](PROGRESS.md)
 and the [compatibility matrix](docs/COMPATIBILITY.md).
 
 ## License and attribution
