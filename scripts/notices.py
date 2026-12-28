@@ -7,7 +7,7 @@ import sys
 
 out = Path(sys.argv[1])
 out.mkdir(exist_ok=True, parents=True)
-for name in ("GPL-3.0-or-later.txt", "APP-STORE-EXCEPTION.md"):
+for name in ("GPL-3.0-or-later.txt", "MPL-2.0.txt", "APP-STORE-EXCEPTION.md"):
     shutil.copy(Path("upstream/LICENSES") / name, out)
 for name in ("LICENSE", "THIRD_PARTY.md", "upstream.rev"):
     shutil.copy(name, out)

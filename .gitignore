@@ -40,6 +40,8 @@
 !/project.yml
 !/upstream.rev
 !/README.md
+!/AGENTS.md
+!/version.txt
 !/PROGRESS.md
 !/THIRD_PARTY.md
 !/LICENSE

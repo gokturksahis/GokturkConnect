@@ -15,7 +15,7 @@ compatible Android product, not a sponsorship or endorsement.
   on-demand use by this bridge. It compiles `server.rs`, `webdav.rs`,
   `mount.rs` and (tests only) `tests.rs` directly from the pinned
   `desktop/app/src/mac/storage/` directory. This adaptation and the combined
-  application are [GPL-3.0-or-later](GPL-3.0-or-later.txt), without warranty.
+  application are [GPL-3.0-or-later](LICENSE), without warranty.
   The [upstream additional permission](APP-STORE-EXCEPTION.md) is reproduced
   for NectarLink's covered code; no extension to other code is implied.
   Modification notice (2026-12-27): Finder integration and Keychain change
@@ -30,4 +30,4 @@ compatible Android product, not a sponsorship or endorsement.
 
 The build collects available top-level dependency notices and package metadata into
 `Contents/Resources/Licenses`. Apple frameworks are supplied by macOS.
-See `LICENSE` for the MPL-2.0 text for the original bridge files.
+See `Contents/Resources/Licenses/MPL-2.0.txt` for the original bridge license.

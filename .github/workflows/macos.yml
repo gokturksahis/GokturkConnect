@@ -23,6 +23,10 @@ permissions:
 jobs:
   native:
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      publish: ${{ steps.version.outputs.publish }}
+      artifact: ${{ steps.version.outputs.artifact }}
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
@@ -30,6 +34,24 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+
+      - name: Read version and release notes
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release
+          metadata=$(python3 scripts/version.py release/notes.md)
+          read -r version build <<< "$metadata"
+          tag="v$version"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "artifact=release-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+            if ! grep -Fxq "refs/tags/$tag" <<< "$existing"; then
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
       - name: Use runner Xcode and repository Rust toolchain
         run: |
@@ -50,7 +72,7 @@ jobs:
       - name: Run Rust tests, native Debug build and synthetic Swift tests
         run: env -u TEST_FINDER_MOUNT TEST_OBS_CAMERA=0 bash scripts/test.sh
 
-      - name: Build universal Release app for verification only
+      - name: Build universal Release app
         run: CONFIGURATION=Release ARCHS="arm64 x86_64" bash scripts/build.sh
 
       - name: Verify app signature, both architecture slices and property lists
@@ -64,3 +86,52 @@ jobs:
             grep -qw x86_64 <<< "$archs"
           done
           plutil -lint "$app/Info.plist" "$camera/Info.plist" Signing/*.entitlements App/*.lproj/*.strings
+
+      - name: Package verified universal application
+        if: steps.version.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          bash scripts/package.sh --package-only
+          dmg="GokturkConnect-$TAG-universal.dmg"
+          mv build/GokturkConnect.dmg "release/$dmg"
+          cd release
+          shasum -a 256 "$dmg" > "$dmg.sha256"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.version.outputs.publish == 'true'
+        with:
+          name: ${{ steps.version.outputs.artifact }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  publish:
+    needs: native
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.native.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: github-releases
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.native.outputs.artifact }}
+          path: release
+      - name: Publish new version from the tested commit
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.native.outputs.tag }}
+        run: |
+          dmg="GokturkConnect-$TAG-universal.dmg"
+          sha256sum --check "$dmg.sha256"
+          existing=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$TAG" <<< "$existing"; then
+            echo "$TAG already exists; skipping publication."
+            exit 0
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" \
+            --title "GokturkConnect $TAG" --notes-file notes.md "$dmg" "$dmg.sha256"

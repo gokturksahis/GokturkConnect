@@ -1,0 +1,8 @@
+## 0.2.0 (2)
+
+- Telefon depolamasını Finder’da ağ diski olarak açabilir ve telefon bağlandığında otomatik olarak bağlayabilirsiniz.
+- Telefon kamerasını OBS olmadan önizleyebilir, yayın sırasında ön ve arka kamera arasında geçiş yapabilir, 720p veya 1080p seçebilirsiniz.
+- OBS Virtual Camera çıkışı, görüntülü görüşme uygulamalarıyla uyumluluk için 1080p BGRA biçimine dönüştürülüyor.
+- GitHub Releases artık Intel ve Apple Silicon için tek bir DMG ve SHA-256 doğrulama dosyası sunuyor.
+
+macOS 14 veya üzeri gerekir. Bu sürüm ad hoc imzalıdır ve Apple tarafından noter onayından geçmemiştir. Bağımsız Gokturk Camera uzantısının etkinleştirilmesi için yetkili bir geliştirici ekibiyle imzalanmış sürüm gerekir.

@@ -10,6 +10,17 @@ No Qt dependencies or Android service proxy.
 
 ## Implemented
 
+### Versioned releases — 0.2.0 (2)
+
+`version.txt` supplies release notes and both bundle versions to scripted
+builds. `AGENTS.md` documents version bumps. Main-branch builds publish
+new tags from the tested SHA with the universal DMG and SHA-256 sidecar.
+Local checks passed: `scripts/test.sh`, version history validation, simulated
+new/existing-tag and PR conditions, workflow shell syntax and universal
+signature, architecture and plist checks. Universal `scripts/package.sh`
+completed and the DMG checksum verified. The project license link now
+points to the GPL text; MPL remains a component notice.
+
 ### Network drive and camera extension — 2026-12-28
 
 Files now remembers automatic mounting per phone. Manual eject lasts until

@@ -12,15 +12,14 @@ and the [compatibility matrix](docs/COMPATIBILITY.md).
 
 ## License and attribution
 
-The combined application is **[GPL-3.0-or-later](GPL-3.0-or-later.txt)**.
-The Finder adapter incorporates NectarLink desktop code. The NectarLink
-core libraries and original MPL bridge files retain their [MPL-2.0](LICENSE)
-terms. See [third-party notices](THIRD_PARTY.md) for the source, changes
-and scope of upstream permissions. This project is not endorsed by NectarLink.
+GokturkConnect is licensed under the **[GNU General Public License v3.0 or later](LICENSE)**.
+See [third-party notices](THIRD_PARTY.md) for the licenses of individual
+components, upstream sources and modifications. This project is not endorsed by NectarLink.
 
 ## Use
 
-1. Build locally, or mount your locally generated `build/GokturkConnect.dmg`
+1. Download the universal DMG from [GitHub Releases](https://github.com/gokturksahis/GokturkConnect/releases/latest)
+   or build locally. Mount the DMG
    and drag the app to Applications. Requires macOS 14 or later.
 2. Open GokturkConnect and allow local network access. The first pairing
    code appears automatically and lasts five minutes. For another phone,
@@ -155,15 +154,20 @@ Release build for both architecture slices, ad hoc signing and plist syntax.
 CI skips `TEST_FINDER_MOUNT=1` and `TEST_OBS_CAMERA=1`. The latter publishes
 a red fixture to OBS Virtual Camera; run only outside calls.
 
-CI has read-only repository access and does not package or upload binaries
-or create releases. A passing build does not validate source completeness
-or dependency license coverage.
+For a release, prepend `## 0.3.0 (3)` (replace with the next version and
+build number) and Markdown change bullets to `version.txt`. Keep older entries.
+`python3 scripts/version.py` validates the history. The build scripts use
+the top entry for the app and camera extension. Push to `main` or run the
+workflow manually on `main`. After verification, a separate job with write
+access publishes the new `vX.Y.Z` tag, notes, universal DMG and SHA-256 file.
+Existing tags are skipped. Pull requests only run the read-only checks.
 
 ## Distribution
 
-Treat the DMG as a local build. Before sharing binaries (including CI
-artifacts), provide the complete matching Corresponding Source, build
-instructions and applicable dependency notices.
+Verify the download with `shasum -a 256 -c GokturkConnect-vX.Y.Z-universal.dmg.sha256`
+from the directory containing both files. Matching project sources are available
+from the release tag. The DMG contains a `Source` folder with the build inputs
+and pinned upstream modules; the app includes dependency notices.
 
 The local build uses ad hoc signing. Developer ID distribution needs an Apple
 Developer account, stable bundle identifiers, hardened runtime, signing the
