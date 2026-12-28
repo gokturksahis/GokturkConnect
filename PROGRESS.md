@@ -21,6 +21,18 @@ signature, architecture and plist checks. Universal `scripts/package.sh`
 completed and the DMG checksum verified. The project license link now
 points to the GPL text; MPL remains a component notice.
 
+GitHub Actions run 52311274416 passed the Rust tests and synthetic Swift
+checks, then failed in the universal Release build: the Intel runner reported
+the aarch64 target installed but `cargo` could not find `core`. The workflow
+now derives the channel from `rust-toolchain.toml`, installs targets and
+verifies both standard libraries explicitly, and exports that toolchain;
+`scripts/core.sh` runs target installation and `cargo` through the same
+pinned toolchain. After the change, `bash scripts/test.sh` passed (23 Rust
+tests and all synthetic Swift tests), universal `ARCHS='arm64 x86_64'
+scripts/package.sh` produced a DMG with universal app, engine and camera
+extension slices, signature/plist checks passed and `hdiutil verify` passed.
+A fresh CI run and published release are still pending.
+
 ### Network drive and camera extension — 2026-12-28
 
 Files now remembers automatic mounting per phone. Manual eject lasts until

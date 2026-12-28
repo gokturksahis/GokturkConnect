@@ -59,9 +59,19 @@ jobs:
           xcrun --sdk macosx --show-sdk-version
           cmake --version
           python3 --version
-          rustup toolchain install --profile minimal --no-self-update --no-update
+          channel=$(sed -n 's/^channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          rustup toolchain install "$channel" --profile minimal --no-self-update --no-update
+          rustup target add --toolchain "$channel" aarch64-apple-darwin x86_64-apple-darwin
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            libdir=$(rustup run "$channel" rustc --print target-libdir --target "$target")
+            compgen -G "$libdir/libcore-*.rlib" >/dev/null || {
+              echo "Missing Rust standard library for $target at $libdir" >&2
+              exit 1
+            }
+          done
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
           rustup show active-toolchain
-          rustup target add aarch64-apple-darwin x86_64-apple-darwin
           rustc --version
 
       - name: Initialize pinned sources and locked dependencies

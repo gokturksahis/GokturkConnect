@@ -4,6 +4,20 @@ cd "$SRCROOT"
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 bash scripts/prepare.sh
 export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+toolchain=""
+if [[ -f rust-toolchain.toml ]]; then
+    toolchain=$(sed -n 's/^channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' rust-toolchain.toml | head -n 1)
+fi
+if [[ -n "$toolchain" ]]; then
+    export RUSTUP_TOOLCHAIN="$toolchain"
+fi
+run_cargo() {
+    if [[ -n "$toolchain" ]]; then
+        rustup run "$toolchain" cargo "$@"
+    else
+        cargo "$@"
+    fi
+}
 mode=debug
 if [[ "$CONFIGURATION" == Release ]]; then mode=release; fi
 libs=()
@@ -14,12 +28,16 @@ for arch in $ARCHS; do
     args=()
     prefix=target
     if [[ "$arch" != "$(uname -m)" ]]; then
-        rustup target add "$target"
+        if [[ -n "$toolchain" ]]; then
+            rustup target add --toolchain "$toolchain" "$target"
+        else
+            rustup target add "$target"
+        fi
         args+=(--target "$target")
         prefix=target/$target
     fi
     if [[ "$mode" == release ]]; then args+=(--release); fi
-    cargo build --locked ${args[@]+"${args[@]}"}
+    run_cargo build --locked ${args[@]+"${args[@]}"}
     libs+=("$prefix/$mode/libgokturk.dylib")
 done
 out="$BUILT_PRODUCTS_DIR/libgokturk.dylib"
