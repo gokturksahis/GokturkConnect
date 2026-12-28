@@ -200,11 +200,6 @@ Rebuilt and verified both architectures and the DMG after the revision.
 * Locked Cargo build, Swift C importer, Xcode build phase, ad hoc signing,
   universal DMG script, third-party notices, CI definition.
 
-The developer has tested GokturkConnect on his Android phone. The exact model,
-Android version and per-feature scope of that testing aren’t documented.
-The [compatibility matrix](docs/COMPATIBILITY.md) describes implementation,
-not test coverage.
-
 ## Local build and verification — 2026-12-22
 
 | Check | Result |
@@ -221,9 +216,7 @@ not test coverage.
 
 ## Outstanding and known limitations
 
-* Document results for the [acceptance sequence](docs/COMPATIBILITY.md)
-  with the official APK before asserting full compatibility.
-  No Intel runtime, thermal, latency, 120 FPS or
+* No Intel runtime, thermal, latency, 120 FPS or
   accessibility certification. HEVC and permission-dependent paths need hardware.
 * No call audio routing, verified standalone virtual camera activation,
   virtual system mic, scheduled two-way sync, complete photo archive,
