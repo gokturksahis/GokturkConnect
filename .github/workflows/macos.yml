@@ -70,9 +70,12 @@ jobs:
               exit 1
             }
           done
+          toolchain_bin=$(dirname "$(rustup which --toolchain "$channel" rustc)")
+          echo "$toolchain_bin" >> "$GITHUB_PATH"
+          echo "RUSTC=$toolchain_bin/rustc" >> "$GITHUB_ENV"
           echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
           rustup show active-toolchain
-          rustc --version
+          "$toolchain_bin/rustc" --version
 
       - name: Initialize pinned sources and locked dependencies
         run: |

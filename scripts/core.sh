@@ -8,12 +8,17 @@ toolchain=""
 if [[ -f rust-toolchain.toml ]]; then
     toolchain=$(sed -n 's/^channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' rust-toolchain.toml | head -n 1)
 fi
+toolchain_bin=""
 if [[ -n "$toolchain" ]]; then
     export RUSTUP_TOOLCHAIN="$toolchain"
+    rustc_bin=$(rustup which --toolchain "$toolchain" rustc)
+    toolchain_bin=$(dirname "$rustc_bin")
+    export RUSTC="$rustc_bin"
+    export PATH="$toolchain_bin:$PATH"
 fi
 run_cargo() {
-    if [[ -n "$toolchain" ]]; then
-        rustup run "$toolchain" cargo "$@"
+    if [[ -n "$toolchain_bin" ]]; then
+        "$toolchain_bin/cargo" "$@"
     else
         cargo "$@"
     fi

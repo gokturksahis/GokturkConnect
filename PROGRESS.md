@@ -23,15 +23,21 @@ points to the GPL text; MPL remains a component notice.
 
 GitHub Actions run 52311274416 passed the Rust tests and synthetic Swift
 checks, then failed in the universal Release build: the Intel runner reported
-the aarch64 target installed but `cargo` could not find `core`. The workflow
-now derives the channel from `rust-toolchain.toml`, installs targets and
-verifies both standard libraries explicitly, and exports that toolchain;
-`scripts/core.sh` runs target installation and `cargo` through the same
-pinned toolchain. After the change, `bash scripts/test.sh` passed (23 Rust
-tests and all synthetic Swift tests), universal `ARCHS='arm64 x86_64'
-scripts/package.sh` produced a DMG with universal app, engine and camera
-extension slices, signature/plist checks passed and `hdiutil verify` passed.
-A fresh CI run and published release are still pending.
+the aarch64 target installed but `cargo` could not find `core`. Diagnosis in
+run 52321108985 showed PATH resolving `rustc`/`cargo` to Homebrew Rust 1.98.0
+at `/usr/local/bin`, not the pinned rustup toolchain 1.100.0 whose sysroot
+contains the aarch64 standard library. The workflow now derives the channel
+from `rust-toolchain.toml`, installs both targets, verifies their standard
+libraries, and exports `RUSTUP_TOOLCHAIN`, `RUSTC` and the toolchain bin
+directory. `scripts/core.sh` resolves the pinned toolchain with
+`rustup which --toolchain`, sets `RUSTC`, prepends its bin directory to PATH
+and runs that `cargo`. The debug build in run 52322085129 compiled with the
+pinned toolchain until its 20-minute job timeout. After the change,
+`bash scripts/test.sh` passed (23 Rust tests and all synthetic Swift tests),
+universal `ARCHS='arm64 x86_64' scripts/package.sh` produced a DMG with
+universal app, engine and camera extension slices, signature/plist checks
+passed and `hdiutil verify` passed. A fresh CI run and published release are
+still pending.
 
 ### Network drive and camera extension — 2026-12-28
 
