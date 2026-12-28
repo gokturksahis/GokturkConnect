@@ -6,12 +6,17 @@ settings:
   SWIFT_VERSION: "6.0"
   CODE_SIGN_IDENTITY: "-"
   CODE_SIGN_STYLE: Manual
+  CAMERA_SIGNING: LOCAL
   ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
   GokturkConnect:
     platform: macOS
     type: application
     sources: [App]
+    dependencies:
+      - target: GokturkCamera
+        embed: true
+        link: false
     info:
       path: App/Info.plist
       properties:
@@ -22,7 +27,11 @@ targets:
         NSBonjourServices: ["_nectarlink._udp"]
         LSApplicationCategoryType: public.app-category.utilities
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: local.gokturkconnect.mac
+      CAMERA_ID_LOCAL: local.gokturkconnect.mac
+      CAMERA_ID_TEAM: app.gokturk.connect
+      PRODUCT_BUNDLE_IDENTIFIER: $(CAMERA_ID_$(CAMERA_SIGNING))
+      CAMERA_HOST_TEAM: Signing/Host.entitlements
+      CODE_SIGN_ENTITLEMENTS: $(CAMERA_HOST_$(CAMERA_SIGNING))
       SWIFT_OBJC_BRIDGING_HEADER: Bridge/Gokturk.h
       LIBRARY_SEARCH_PATHS: $(BUILT_PRODUCTS_DIR)
       OTHER_LDFLAGS: -lgokturk
@@ -33,6 +42,28 @@ targets:
       - name: Compile pinned NectarLink engine
         script: bash "$SRCROOT/scripts/core.sh"
         basedOnDependencyAnalysis: false
+  GokturkCamera:
+    productName: app.gokturk.connect.camera
+    platform: macOS
+    type: system-extension
+    sources: [Camera]
+    info:
+      path: Camera/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSystemExtensionUsageDescription: Make the paired phone available as Gokturk Camera in video apps.
+        CMIOExtension:
+          CMIOExtensionMachServiceName: $(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.gokturk.connect.camera
+      PRODUCT_NAME: $(PRODUCT_BUNDLE_IDENTIFIER)
+      PRODUCT_MODULE_NAME: GokturkCamera
+      SKIP_INSTALL: YES
+      ENABLE_HARDENED_RUNTIME: YES
+      CODE_SIGN_ENTITLEMENTS: Signing/Camera.entitlements
+      MARKETING_VERSION: "0.1.0"
+      CURRENT_PROJECT_VERSION: "1"
 schemes:
   GokturkConnect:
     build:

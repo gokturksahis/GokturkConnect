@@ -122,6 +122,18 @@ struct MountedDevice {
     dir_cache: Arc<Mutex<DirCache>>,
     mounted_at: Mutex<Option<Instant>>,
     died_at: Mutex<Option<Instant>>,
+    mount_error: Mutex<Option<i32>>,
+}
+
+// Preserve the NetFS status for the UI without logging credentials or paths.
+fn netfs_mount_webdav(port: u16, path: &Path, user: &str, pass: &str) -> Result<(), i32> {
+    let result = mount::netfs_mount_webdav(port, path, user, pass);
+    if let Err(status) = result {
+        if let Some(m) = lock(&MOUNTS).values().find(|m| m.port == port) {
+            *lock(&m.mount_error) = Some(status);
+        }
+    }
+    result
 }
 
 pub fn init(path: PathBuf) {
@@ -186,7 +198,14 @@ fn mount_device(device: DeviceId) -> anyhow::Result<Arc<MountedDevice>> {
         .filter(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_'))
         .take(40)
         .collect();
-    let base = DATA.get().unwrap().join("Finder");
+    // NetAuthSysAgent rejects mount points in TCC-protected Application Support.
+    // Use a user-visible sibling of Documents, never a directory containing app state.
+    #[cfg(not(test))]
+    let base = PathBuf::from(std::env::var_os("HOME").ok_or_else(|| anyhow::anyhow!("Missing home directory"))?)
+        .join("GokturkConnect Drives");
+    #[cfg(test)]
+    let base = DATA.get().unwrap().join("GokturkConnect Drives");
+    anyhow::ensure!(base.is_absolute() && !base.is_symlink(), "Invalid mount directory");
     fs::DirBuilder::new()
         .mode(0o700)
         .recursive(true)
@@ -218,6 +237,7 @@ fn mount_device(device: DeviceId) -> anyhow::Result<Arc<MountedDevice>> {
         dir_cache: Default::default(),
         mounted_at: Default::default(),
         died_at: Default::default(),
+        mount_error: Default::default(),
     });
     let worker = m.clone();
     std::thread::Builder::new()
@@ -239,7 +259,10 @@ pub fn open(device: DeviceId) {
             }
             std::thread::sleep(Duration::from_millis(100));
         }
+        let status = *lock(&m.mount_error);
         eject(device);
+        emit(json!({"type":"finderFailed","peer":device.to_string(),"text":status.map(|s|s.to_string()).unwrap_or_else(||"timeout".into())}));
+        return;
     }
     emit(json!({"type":"finderFailed","peer":device.to_string()}));
 }

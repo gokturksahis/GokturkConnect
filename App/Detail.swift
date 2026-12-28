@@ -94,6 +94,9 @@ struct Detail: View {
                                     Button("Eject",systemImage:"eject") { client.send("finderEject",["peer":device.id]) }
                                 }
                             }
+                            Toggle("Mount as a network drive when connected",isOn:Binding(
+                                get:{ client.autoMountPhones.contains(device.id) },
+                                set:{ client.setAutoMount($0,device:device) }))
                             Text("Changes in Finder also change files on your phone.").foregroundStyle(.secondary)
                         }
                     } else {

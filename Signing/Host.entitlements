@@ -1,0 +1,5 @@
+<plist version="1.0"><dict>
+    <key>com.apple.developer.system-extension.install</key><true/>
+    <key>com.apple.security.application-groups</key>
+    <array><string>$(TeamIdentifierPrefix)app.gokturk.connect.camera</string></array>
+</dict></plist>

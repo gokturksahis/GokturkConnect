@@ -74,6 +74,7 @@ struct Entry: Identifiable {
     var storageRevision = 0
     var finderURL: URL?
     var mounting = false
+    var revealMount = false
     var journalItems = [Item]()
     var hasOlderItems = false
     private(set) var icons = [String:Data]()
@@ -163,7 +164,7 @@ private func receive(_ pointer: UnsafePointer<CChar>) {
     var request = ""
     var busy = false
     var historyRevision = 0
-    private(set) var virtualCamera = false
+    private(set) var autoMountPhones = Set(UserDefaults.standard.stringArray(forKey:"autoMountPhones") ?? [])
     var cameraPeer: String?
     var journalRevision = 0
     var away = UserDefaults.standard.bool(forKey:"away")
@@ -218,17 +219,24 @@ private func receive(_ pointer: UnsafePointer<CChar>) {
                                                        attributes: [.posixPermissions: 0o700])
             }
         } catch { self.startupError = error.localizedDescription; return }
-        virtualCamera = CameraOutput.endpoint() != nil
         send("start", ["name":Host.current().localizedName ?? "Mac", "version":ProcessInfo.processInfo.operatingSystemVersionString,
-                       "virtualCamera":virtualCamera,"away":away,
+                       "virtualCamera":true,"away":away,
                        "accessibility":AXIsProcessTrusted(),
                        "dir":dir.path,"downloads":downloads.path,"usb":UserDefaults.standard.bool(forKey:"usb"),
                        "hevc":VTIsHardwareDecodeSupported(kCMVideoCodecType_HEVC),"history":UserDefaults.standard.bool(forKey:"history")])
     }
 
-    func openFinder(_ device: Device) {
+    func setAutoMount(_ enabled: Bool,device: Device) {
+        if enabled {
+            autoMountPhones.insert(device.id)
+            if activity[device.id]?.finderURL == nil { openFinder(device,reveal:false) }
+        } else { autoMountPhones.remove(device.id) }
+        UserDefaults.standard.set(Array(autoMountPhones),forKey:"autoMountPhones")
+    }
+    func openFinder(_ device: Device,reveal: Bool = true) {
         guard device.can("files.storage"),let state = activity[device.id],!state.mounting else { return }
         state.mounting = true
+        state.revealMount = reveal
         send("finderOpen",["peer":device.id])
     }
     func send(_ op: String, _ args: [String:Any] = [:]) {
@@ -430,6 +438,15 @@ private func receive(_ pointer: UnsafePointer<CChar>) {
             for peer in syncPhones.subtracting(paired) { setClipboardSync(false,peer:peer) }
             for peer in activity.keys where !paired.contains(peer) { activity.removeValue(forKey:peer) }
             for peer in paired where activity[peer] == nil { activity[peer] = Activity() }
+            if !autoMountPhones.isSubset(of:paired) {
+                autoMountPhones.formIntersection(paired)
+                UserDefaults.standard.set(Array(autoMountPhones),forKey:"autoMountPhones")
+            }
+            for phone in devices where autoMountPhones.contains(phone.id) && phone.can("files.storage") {
+                if !previous.contains(where:{$0.id == phone.id && $0.can("files.storage")}) {
+                    openFinder(phone,reveal:false)
+                }
+            }
             if device == nil {
                 let last = UserDefaults.standard.string(forKey:"lastPhone")
                 selected = devices.first { $0.id == last }?.id ?? devices.first { $0.online }?.id ?? devices.first?.id ?? ""
@@ -475,11 +492,14 @@ private func receive(_ pointer: UnsafePointer<CChar>) {
             state.mounting = false
             let url = URL(fileURLWithPath:text,isDirectory:true)
             state.finderURL = url
-            NSWorkspace.shared.open(url)
+            if state.revealMount { NSWorkspace.shared.open(url) }
         case "finderFailed","finderClosed":
             activity[id]?.mounting = false
             activity[id]?.finderURL = nil
-            if e.type == "finderFailed" { error = String(localized:"Finder couldn’t mount the phone. Check storage access in NectarLink and try again.") }
+            if e.type == "finderFailed" {
+                let message = text == "1" ? String(localized:"macOS denied access to the network drive folder. Check GokturkConnect Drives in your home folder.") : String(localized:"Finder couldn’t mount the phone. Check storage access in NectarLink and try again.")
+                error = text.isEmpty ? message : "\(message) (NetFS: \(text))"
+            }
         case "webcamFailed": activity[id]?.webcamFailed += 1
         case "webcamFormat":
             if cameraPeer == id {

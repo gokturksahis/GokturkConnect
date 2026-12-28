@@ -10,6 +10,31 @@ No Qt dependencies or Android service proxy.
 
 ## Implemented
 
+### Network drive and camera extension — 2026-12-28
+
+Files now remembers automatic mounting per phone. Manual eject lasts until
+the next connection. Added a driver-free preview, native Core Media I/O
+source/sink target, activation UI and team-signing path. The local Personal
+Team was rejected by Xcode for System Extension provisioning. Activation and
+a real video call using Gokturk Camera remain unverified.
+
+WhatsApp listed OBS but the user reported black/frozen video. AVFoundation
+reported a fixed 1920×1080 BGRA format, unlike the phone's NV12 frames.
+The optional OBS path now uses a bounded IOSurface pool and VideoToolbox
+conversion to the advertised format. A real WhatsApp call still needs retesting.
+`TEST_OBS_CAMERA=1` passed: a CMIO reader started after publishing received
+at least 20 distinct timestamps with the red fixture at 1920×1080 BGRA.
+`TEST_FINDER_MOUNT=1` passed the 23 Rust tests, including NetFS mount/eject.
+
+Live phone follow-up: NetAuthSysAgent denied the Application Support mount
+point (TCC, EPERM). Moved mounts to `~/GokturkConnect Drives` and surfaced
+NetFS status. Rebuilt, verified the universal DMG and installed the app.
+With automatic mounting enabled, the paired phone mounted on launch and
+listed 37 root entries. A unique temporary text file in Download was
+written, closed, read back and removed via WebDAV. No separate Android-side
+durability check. The isolated NetFS test passed after macOS connection
+approval (two attempts timed out waiting for it); normal test suite passed.
+
 ### Finder and away mode
 
 Adapted the pinned upstream macOS loopback WebDAV server and NetFS mount
@@ -21,7 +46,7 @@ build scripts, upstream storage sources and GPL notices.
 checks: a real macOS mount listed a fixture folder over two paired local
 nodes and ejected; tested custom relay add/remove with Internet mode off.
 Rebuilt and verified the universal DMG and installed signature. Separate
-Internet connections and real phone storage still need live verification.
+Internet connections still need live verification. See live storage check above.
 
 ### Landscape mirroring
 
@@ -189,7 +214,7 @@ not test coverage.
   with the official APK before asserting full compatibility.
   No Intel runtime, thermal, latency, 120 FPS or
   accessibility certification. HEVC and permission-dependent paths need hardware.
-* No call audio routing, bundled standalone virtual camera extension,
+* No call audio routing, verified standalone virtual camera activation,
   virtual system mic, scheduled two-way sync, complete photo archive,
   adaptive display tuning or media handoff. Browser
   pagination, error recovery, richer mappings and grouped message history

@@ -18,7 +18,7 @@ code is wired to real core APIs, not a release qualification.
 | Photos | Album covers, paginated thumbnail grid, download, opt-in download of newly announced photos | 100 per page; no offline catch-up or deduplication |
 | Clipboard | Per-phone opt-in automatic text/PNG send, manual private text send, inbound paste, PNG/JPEG receive, encrypted local history and clear | Only watches while selected and connected. PNG requires no-history support for automatic send. Android automatic copy depends on phone access |
 | Screen | H.264/HEVC renderer, PCM, selectable limit up to 120 fps, mouse touch, text and selected keys, per-app windows, screenshot and silent window recording | Phone, codec, power level and display dependent; no verified 120 fps, dynamic resolution or audio mux |
-| Webcam | H.264 phone stream to VideoToolbox, preview and OBS Virtual Camera; rear/front, 720p/1080p requested at 30 fps | Requires active OBS camera extension. Live rear 720p checked on this Mac. Video only; not a bundled extension |
+| Webcam | VideoToolbox preview, native CMIO extension, optional OBS output; rear/front, 720p/1080p requested at 30 fps | Preview needs no driver. Native extension activation requires eligible team + macOS approval; not yet validated. OBS advertises 1080p BGRA. WhatsApp call compatibility unverified. Video only |
 | Media | Player commands, phone microphone to CAF, URL handoff | No system microphone or media session handoff |
 | Remote | Paired phone pointer, keyboard subset and slide shortcuts through Accessibility | No driver, Windows-only actions or universal shortcut mapping |
 | Timeline | Persistent per-device history, search, kind filters, 50-entry pages, clipboard restore; recent session events | Only events recorded by the core persist |
