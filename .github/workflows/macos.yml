@@ -91,14 +91,14 @@ jobs:
       - name: Verify app signature, both architecture slices and property lists
         run: |
           app=build/Build/Products/Release/GokturkConnect.app/Contents
-          camera="$app/Library/SystemExtensions/app.gokturk.connect.camera.systemextension/Contents"
           codesign --verify --deep --strict "${app%/Contents}"
-          for binary in "$app/MacOS/GokturkConnect" "$app/Frameworks/libgokturk.dylib" "$camera/MacOS/app.gokturk.connect.camera"; do
+          test ! -e "$app/Library/SystemExtensions"
+          for binary in "$app/MacOS/GokturkConnect" "$app/Frameworks/libgokturk.dylib"; do
             archs=$(lipo -archs "$binary")
             grep -qw arm64 <<< "$archs"
             grep -qw x86_64 <<< "$archs"
           done
-          plutil -lint "$app/Info.plist" "$camera/Info.plist" Signing/*.entitlements App/*.lproj/*.strings
+          plutil -lint "$app/Info.plist" App/*.lproj/*.strings
 
       - name: Package verified universal application
         if: steps.version.outputs.publish == 'true'

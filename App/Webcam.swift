@@ -1,59 +1,15 @@
 import SwiftUI
 import AVFoundation
-import SystemExtensions
-import Security
-
-@MainActor @Observable private final class CameraSetup: NSObject, @preconcurrency OSSystemExtensionRequestDelegate {
-    var ready = CameraOutput.endpoint() != nil
-    let hasOBS = CameraOutput.endpoint(.obs) != nil
-    var useOBS = false
-    var destination: CameraOutput.Destination? { ready ? .native : (useOBS ? .obs : nil) }
-    var pending = false
-    var status: String?
-    var canInstall: Bool {
-        guard let task = SecTaskCreateFromSelf(nil) else { return false }
-        return SecTaskCopyValueForEntitlement(task,"com.apple.developer.system-extension.install" as CFString,nil) as? Bool == true
-    }
-    func install() {
-        guard Bundle.main.bundleURL.deletingLastPathComponent().path == "/Applications" else {
-            status = String(localized:"Move GokturkConnect to Applications and reopen it first.")
-            return
-        }
-        pending = true
-        status = nil
-        let request = OSSystemExtensionRequest.activationRequest(forExtensionWithIdentifier:"app.gokturk.connect.camera",queue:.main)
-        request.delegate = self
-        OSSystemExtensionManager.shared.submitRequest(request)
-    }
-    func requestNeedsUserApproval(_ request: OSSystemExtensionRequest) {
-        status = String(localized:"Allow Gokturk Camera in System Settings → Camera Extensions.")
-    }
-    func request(_ request: OSSystemExtensionRequest,actionForReplacingExtension existing: OSSystemExtensionProperties,
-                 withExtension ext: OSSystemExtensionProperties) -> OSSystemExtensionRequest.ReplacementAction { .replace }
-    func request(_ request: OSSystemExtensionRequest,didFailWithError error: Error) {
-        pending = false
-        status = error.localizedDescription
-    }
-    func request(_ request: OSSystemExtensionRequest,didFinishWithResult result: OSSystemExtensionRequest.Result) {
-        pending = false
-        ready = CameraOutput.endpoint() != nil
-        status = result == .willCompleteAfterReboot ? String(localized:"Restart your Mac to finish installation.") :
-            String(localized:"Reopen GokturkConnect after enabling the camera.")
-    }
-}
 
 private struct CameraSetupView: View {
-    @Bindable var setup: CameraSetup
+    let hasOBS: Bool
+    @Binding var useOBS: Bool
     var body: some View {
         VStack(spacing:6) {
-            if setup.canInstall {
-                Button("Install Gokturk Camera",systemImage:"web.camera",action:setup.install).disabled(setup.pending)
-                if let status = setup.status { Text(status) }
-            } else if !setup.useOBS {
-                Text("Preview only. For Gokturk Camera, install a build signed for Camera Extensions.")
-            }
-            if setup.hasOBS {
-                Toggle("Use OBS Virtual Camera",isOn:$setup.useOBS).fixedSize()
+            if hasOBS {
+                Toggle("Use OBS Virtual Camera",isOn:$useOBS).fixedSize()
+            } else {
+                Text("Preview only. To use the phone camera in a video app, install OBS Virtual Camera.")
             }
         }.foregroundStyle(.secondary).multilineTextAlignment(.center)
     }
@@ -81,11 +37,13 @@ struct WebcamView: View {
     @State private var layer = AVSampleBufferDisplayLayer()
     @State private var output: CameraOutput?
     @State private var live = false
-    @State private var setup = CameraSetup()
+    @State private var useOBS = false
+    @State private var hasOBS = CameraOutput.endpoint(.obs) != nil
     @State private var problem: LocalizedStringKey?
     @State private var attempt = UUID()
     @State private var changeTask: Task<Void,Never>?
     private var route: StreamID { StreamID(peer:device.id,session:.max,package:"",title:device.name) }
+    private var destination: CameraOutput.Destination? { hasOBS && useOBS ? .obs : nil }
     var body: some View {
         VStack(spacing:18) {
             if !device.can("camera.webcam") {
@@ -135,16 +93,14 @@ struct WebcamView: View {
                 }
                 .onChange(of:lens) { reconfigure() }
                 .onChange(of:size) { reconfigure() }
-                if setup.ready {
-                    Text("Select Gokturk Camera in your video app. Keep this page open while using the camera.")
+                if destination == .obs {
+                    Text("Select OBS Virtual Camera in your video app. Keep this page open while using the camera.")
                         .multilineTextAlignment(.center).foregroundStyle(.secondary)
-                } else {
-                    CameraSetupView(setup:setup).disabled(output != nil)
                 }
+                CameraSetupView(hasOBS:hasOBS,useOBS:$useOBS).disabled(output != nil)
                 if output == nil {
-                    Button(setup.destination != nil ? "Start Webcam" : "Start Preview",systemImage:"video.fill",action:start)
+                    Button(destination != nil ? "Start Webcam" : "Start Preview",systemImage:"video.fill",action:start)
                         .controlSize(.large).buttonStyle(.borderedProminent)
-                        .disabled(setup.pending)
                 } else {
                     Button("Stop Webcam",systemImage:"video.slash.fill",role:.destructive) { stop() }
                         .controlSize(.large).buttonStyle(.borderedProminent).tint(.red)
@@ -152,6 +108,7 @@ struct WebcamView: View {
             }
         }
         .padding(22)
+        .onAppear { hasOBS = CameraOutput.endpoint(.obs) != nil }
         .onChange(of:state.webcamFailed) {
             guard output != nil else { return }
             if live {
@@ -171,12 +128,12 @@ struct WebcamView: View {
         guard output == nil,device.can("camera.webcam") else { return }
         let token = UUID()
         let renderer = layer.sampleBufferRenderer
-        guard let sink = CameraOutput(preview:renderer,destination:setup.destination,firstFrame:{
+        guard let sink = CameraOutput(preview:renderer,destination:destination,firstFrame:{
             Task { @MainActor in
                 if attempt == token && output != nil { live = true }
             }
         }) else {
-            problem = "Camera output is unavailable. Check Camera Extensions and try again."
+            problem = "Camera output is unavailable. Try again."
             return
         }
         attempt = token

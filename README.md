@@ -55,25 +55,13 @@ in Android NectarLink. Preview works without extra software. Keep the Webcam
 page open (minimizing is fine). Change lens or resolution while streaming;
 the header shows the format reported by Android.
 
-For standalone **Gokturk Camera**, build with an Apple Developer Program team
-that supports System Extensions (Personal Teams do not). The command below
-allows Xcode to register identifiers and create profiles in your team:
-
-```sh
-ARCHS='arm64 x86_64' bash scripts/package.sh CAMERA_SIGNING=TEAM \
-  CODE_SIGN_STYLE=Automatic 'CODE_SIGN_IDENTITY=Apple Development' \
-  DEVELOPMENT_TEAM=YOUR_TEAM_ID -allowProvisioningUpdates
-```
-
-The signed host uses `app.gokturk.connect` and the local build keeps
-`local.gokturkconnect.mac` and its preferences. Install the signed app in
-`/Applications`, open Webcam → Install Gokturk Camera, approve in System Settings
-and reopen the app. Select Gokturk Camera in your video app after streaming starts.
-If the native camera isn't installed, an existing OBS camera extension can be
-selected explicitly. Start the stream before selecting OBS Virtual Camera in
-the call menu. Do not run OBS's own output simultaneously.
-The video stays local to the Mac and the paired phone until another app
-uses the camera. Audio is selected separately in the video app.
+To use the phone camera in video apps, install OBS and enable **Use OBS
+Virtual Camera** before starting the stream. Start the stream before selecting
+OBS Virtual Camera in the call app, and do not run OBS's own output at the same
+time. Output is converted to 1080p BGRA for compatibility. The video stays
+local to the Mac and the paired phone until another app uses the camera; some
+apps, such as WhatsApp, may show a black or frozen image. Audio is selected
+separately in the video app.
 
 **Device Chat:** Send notes directly to the paired phone in NectarLink.
 Control-click a message to copy, edit your own note, or delete a note.
@@ -135,7 +123,7 @@ or disk image bytes. Run `bash scripts/prepare.sh` before direct Cargo commands.
 For a release, prepend `## 0.3.0 (3)` (replace with the next version and
 build number) and Markdown change bullets to `version.txt`. Keep older entries.
 `python3 scripts/version.py` validates the history. The build scripts use
-the top entry for the app and camera extension. Push to `main` or run the
+the top entry for the app. Push to `main` or run the
 workflow manually on `main`. After verification, a separate job with write
 access publishes the new `vX.Y.Z` tag, notes, universal DMG and SHA-256 file.
 Existing tags are skipped. Pull requests only run the read-only checks.

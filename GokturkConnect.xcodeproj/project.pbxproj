@@ -21,35 +21,9 @@
 		C71B57D4C742131470169D16 /* Calls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B77CA2C4724859E21321ABC /* Calls.swift */; };
 		D661FD9CAE8F02AAFA90AE8D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1A26C4747322AAE49C1C5DD2 /* Localizable.strings */; };
 		D85FD01277C830AD4C1315C6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CAA407713ED5F588A496405A /* InfoPlist.strings */; };
-		E176E0747F53DF8E6D63B1F0 /* app.gokturk.connect.camera.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = ADC092012841B5E06A2063CC /* app.gokturk.connect.camera.systemextension */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E8D5382CEE115D4892A3BA76 /* DeviceJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A46A6F09A07F2428291F8D9 /* DeviceJournal.swift */; };
 		F07B4BCB8265B0687A4D9F8B /* GokturkConnect.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0A1A00B78A0D0336A186BC /* GokturkConnect.swift */; };
-		F22967B0AEBADD1188C264C7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB4B72DDD4C221FA2AB807B /* main.swift */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		718C6DEEE022D3E20B4FB740 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4894930157DD5DD81A2CFB61 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 3A560D5D89352376D4E40F0D;
-			remoteInfo = GokturkCamera;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		CB3CA67395CB56AE6DAEB23A /* Embed System Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
-			dstSubfolderSpec = 16;
-			files = (
-				E176E0747F53DF8E6D63B1F0 /* app.gokturk.connect.camera.systemextension in Embed System Extensions */,
-			);
-			name = "Embed System Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		09560E3FB7FDEF43DEC4C9A7 /* GokturkConnect.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = GokturkConnect.icns; sourceTree = "<group>"; };
@@ -58,7 +32,6 @@
 		2EAD2DE529EF093904E82C8D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		391A1C8B3759BB7E3E938876 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3A46A6F09A07F2428291F8D9 /* DeviceJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceJournal.swift; sourceTree = "<group>"; };
-		45EF681B70894342FA2518D3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		48571E40D1DB4EE17395AC94 /* Video.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Video.swift; sourceTree = "<group>"; };
 		64205759EF048153EF537503 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		7440FFDDA7F937838C5D3574 /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
@@ -66,8 +39,6 @@
 		965F885D1E9329B7F9811166 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		986F0129413D0CA57E72DDE9 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9B77CA2C4724859E21321ABC /* Calls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calls.swift; sourceTree = "<group>"; };
-		9DB4B72DDD4C221FA2AB807B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		ADC092012841B5E06A2063CC /* app.gokturk.connect.camera.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = app.gokturk.connect.camera.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
 		B173A6A27BE471399EDB0DB1 /* RemoteConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConnection.swift; sourceTree = "<group>"; };
 		BAADE2F10543731C05936F99 /* CameraOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraOutput.swift; sourceTree = "<group>"; };
 		DB0A1A00B78A0D0336A186BC /* GokturkConnect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GokturkConnect.swift; sourceTree = "<group>"; };
@@ -105,7 +76,6 @@
 		8D424ADC82D6CC2E123A9305 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				ADC092012841B5E06A2063CC /* app.gokturk.connect.camera.systemextension */,
 				E5BD5F827FCCD23E26317FCE /* GokturkConnect.app */,
 			);
 			name = Products;
@@ -115,40 +85,13 @@
 			isa = PBXGroup;
 			children = (
 				152E353090BE8EA7C00C00BF /* App */,
-				D963A32FB0A602064B88B1D0 /* Camera */,
 				8D424ADC82D6CC2E123A9305 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		D963A32FB0A602064B88B1D0 /* Camera */ = {
-			isa = PBXGroup;
-			children = (
-				45EF681B70894342FA2518D3 /* Info.plist */,
-				9DB4B72DDD4C221FA2AB807B /* main.swift */,
-			);
-			path = Camera;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		3A560D5D89352376D4E40F0D /* GokturkCamera */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = DD797130E37089303675B463 /* Build configuration list for PBXNativeTarget "GokturkCamera" */;
-			buildPhases = (
-				6997AC5C5678B7EAD3A7E154 /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = GokturkCamera;
-			packageProductDependencies = (
-			);
-			productName = GokturkCamera;
-			productReference = ADC092012841B5E06A2063CC /* app.gokturk.connect.camera.systemextension */;
-			productType = "com.apple.product-type.system-extension";
-		};
 		CADDBC4A607F341D2F334757 /* GokturkConnect */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 90DD0449D71469D73656861D /* Build configuration list for PBXNativeTarget "GokturkConnect" */;
@@ -156,12 +99,10 @@
 				ED1DA54DE6D45AE1C2E4C1C0 /* Compile pinned NectarLink engine */,
 				0FB705E3653460FAD427BFA6 /* Sources */,
 				66E3C798D6CC01DD9B8A84B2 /* Resources */,
-				CB3CA67395CB56AE6DAEB23A /* Embed System Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				A520059DD0A2DB641A052A76 /* PBXTargetDependency */,
 			);
 			name = GokturkConnect;
 			packageProductDependencies = (
@@ -179,9 +120,6 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					3A560D5D89352376D4E40F0D = {
-						ProvisioningStyle = Manual;
-					};
 					CADDBC4A607F341D2F334757 = {
 						ProvisioningStyle = Manual;
 					};
@@ -203,7 +141,6 @@
 			projectRoot = "";
 			targets = (
 				CADDBC4A607F341D2F334757 /* GokturkConnect */,
-				3A560D5D89352376D4E40F0D /* GokturkCamera */,
 			);
 		};
 /* End PBXProject section */
@@ -264,23 +201,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6997AC5C5678B7EAD3A7E154 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				F22967B0AEBADD1188C264C7 /* main.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		A520059DD0A2DB641A052A76 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 3A560D5D89352376D4E40F0D /* GokturkCamera */;
-			targetProxy = 718C6DEEE022D3E20B4FB740 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		1A26C4747322AAE49C1C5DD2 /* Localizable.strings */ = {
@@ -308,7 +229,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CAMERA_SIGNING = LOCAL;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -368,7 +288,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CAMERA_SIGNING = LOCAL;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -435,10 +354,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CAMERA_HOST_TEAM = Signing/Host.entitlements;
-				CAMERA_ID_LOCAL = local.gokturkconnect.mac;
-				CAMERA_ID_TEAM = app.gokturk.connect;
-				CODE_SIGN_ENTITLEMENTS = "$(CAMERA_HOST_$(CAMERA_SIGNING))";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -446,41 +361,16 @@
 				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)";
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = "-lgokturk";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(CAMERA_ID_$(CAMERA_SIGNING))";
+				PRODUCT_BUNDLE_IDENTIFIER = local.gokturkconnect.mac;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = Bridge/Gokturk.h;
 			};
 			name = Debug;
-		};
-		A0840341CB86B2BAAB057D64 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Signing/Camera.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = Camera/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.gokturk.connect.camera;
-				PRODUCT_MODULE_NAME = GokturkCamera;
-				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-			};
-			name = Release;
 		};
 		C1F695C1531D27FE23B26AD9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CAMERA_HOST_TEAM = Signing/Host.entitlements;
-				CAMERA_ID_LOCAL = local.gokturkconnect.mac;
-				CAMERA_ID_TEAM = app.gokturk.connect;
-				CODE_SIGN_ENTITLEMENTS = "$(CAMERA_HOST_$(CAMERA_SIGNING))";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -488,32 +378,11 @@
 				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)";
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = "-lgokturk";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(CAMERA_ID_$(CAMERA_SIGNING))";
+				PRODUCT_BUNDLE_IDENTIFIER = local.gokturkconnect.mac;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = Bridge/Gokturk.h;
 			};
 			name = Release;
-		};
-		FB7D4FECD4D3B7BB8F6CC608 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Signing/Camera.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = Camera/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.gokturk.connect.camera;
-				PRODUCT_MODULE_NAME = GokturkCamera;
-				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-			};
-			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -532,15 +401,6 @@
 			buildConfigurations = (
 				47F135097DCD1BB6B87A79CA /* Debug */,
 				386E7CEAFCBD2DE7074A4A18 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		DD797130E37089303675B463 /* Build configuration list for PBXNativeTarget "GokturkCamera" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				FB7D4FECD4D3B7BB8F6CC608 /* Debug */,
-				A0840341CB86B2BAAB057D64 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

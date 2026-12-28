@@ -15,7 +15,7 @@ phone and the permissions you grant in NectarLink.
 | Photos | Album covers, paginated thumbnail grid, download, opt-in download of newly announced photos | 100 per page; no offline catch-up or deduplication |
 | Clipboard | Per-phone opt-in automatic text/PNG send, manual private text send, inbound paste, PNG/JPEG receive, encrypted local history and clear | Only watches while selected and connected. PNG requires no-history support for automatic send. Android automatic copy depends on phone access |
 | Screen | H.264/HEVC renderer, PCM, selectable limit up to 120 fps, mouse touch, text and selected keys, per-app windows, screenshot and silent window recording | Actual frame rate depends on the phone, codec, power mode and display. Recording has no audio. |
-| Webcam | Front and rear camera, 720p or 1080p preview, optional OBS output | Preview needs no driver. Gokturk Camera requires a signed extension and macOS approval. OBS outputs 1080p BGRA. WhatsApp may show a black or frozen image. Video only. |
+| Webcam | Front and rear camera, 720p or 1080p preview, optional OBS Virtual Camera output | Preview needs no extra software. OBS output requires OBS and converts to 1080p BGRA. WhatsApp may show a black or frozen image. Video only. |
 | Media | Player commands, phone microphone to CAF, URL handoff | No system microphone or media session handoff |
 | Remote | Paired phone pointer, keyboard subset and slide shortcuts through Accessibility | No driver, Windows-only actions or universal shortcut mapping |
 | Timeline | Persistent per-device history, search, kind filters, 50-entry pages, clipboard restore; recent session events | Only events recorded by the core persist |

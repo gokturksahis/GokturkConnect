@@ -27,10 +27,9 @@ final class CameraOutput: @unchecked Sendable {
         return Array(values.prefix(Int(used)/4))
     }
     enum Destination: String {
-        case native = "6DE06ABD-2DBF-49AD-8899-08CBE497FAE2"
         case obs = "7626645E-4425-469E-9D8B-97E0FA59AC75"
     }
-    static func endpoint(_ destination: Destination = .native,reader: Bool = false) -> (CMIODeviceID,CMIOStreamID)? {
+    static func endpoint(_ destination: Destination,reader: Bool = false) -> (CMIODeviceID,CMIOStreamID)? {
         for device in ids(CMIOObjectID(kCMIOObjectSystemObject),kCMIOHardwarePropertyDevices) {
             var address = CMIOObjectPropertyAddress(mSelector:UInt32(kCMIODevicePropertyDeviceUID),mScope:UInt32(kCMIOObjectPropertyScopeGlobal),mElement:0)
             var used: UInt32 = 0
@@ -49,11 +48,9 @@ final class CameraOutput: @unchecked Sendable {
     }
     init?(preview: AVSampleBufferVideoRenderer, destination: Destination?,firstFrame: @escaping @Sendable () -> Void) {
         if let destination {
-            guard let (device,stream) = Self.endpoint(destination) else { return nil }
-            if destination == .obs {
-                guard let converter = OBSConverter() else { return nil }
-                self.converter = converter
-            } else { converter = nil }
+            guard let (device,stream) = Self.endpoint(destination),
+                  let converter = OBSConverter() else { return nil }
+            self.converter = converter
             var queue: Unmanaged<CMSimpleQueue>?
             guard CMIOStreamCopyBufferQueue(stream,{ _,_,_ in },nil,&queue) == 0,let queue else { return nil }
             bufferQueue = queue.takeRetainedValue()

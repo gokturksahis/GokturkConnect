@@ -3,12 +3,11 @@
 ## Camera publishing
 
 VideoToolbox decodes phone H.264 to IOSurface-backed NV12 for local preview.
-The host can also enqueue these buffers to the dedicated CMIO sink. The
-sandboxed `Camera/` system extension accepts the host signing identifier,
-drains only while the sink runs, timestamps frames on the host clock and
-scales for the source client's requested 720p or 1080p mode. It has no phone
-credentials or network transport. Optional OBS output instead converts to
-the fixed 1080p BGRA format before enqueueing.
+Optional OBS output converts frames to the fixed 1080p BGRA format before
+enqueueing to OBS Virtual Camera's CMIO sink. Streaming starts only while the
+sink runs, uses the host clock for timestamps and keeps video local to the
+Mac and paired phone. The app has no bundled virtual camera extension or
+driver.
 
 ## Upstream findings
 

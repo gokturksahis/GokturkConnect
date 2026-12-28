@@ -7,11 +7,6 @@
 !/.github/workflows/macos.yml
 !/App/
 !/App/*.swift
-!/Camera/
-!/Camera/main.swift
-!/Camera/Info.plist
-!/Signing/
-!/Signing/*.entitlements
 !/App/Info.plist
 !/App/GokturkConnect.icns
 !/App/*.lproj/

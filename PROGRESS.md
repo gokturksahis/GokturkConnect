@@ -42,7 +42,17 @@ Release build, signature/arch/plist verification and packaging) and the
 publish job. Release `v0.2.0` was created from commit `793b32b` with
 `GokturkConnect-v0.2.0-universal.dmg` and its SHA-256 sidecar.
 
-### Network drive and camera extension — 2026-12-28
+### Standalone camera extension removed — 2026-12-28
+
+Removed the `GokturkCamera` system-extension target, `Camera/` sources,
+signing entitlements, host system-extension entitlement and install UI. Webcam
+preview and optional OBS Virtual Camera output remain; README, compatibility
+and architecture docs no longer describe a bundled virtual camera. Bumped
+`version.txt` to `0.3.0 (3)`. Local validation passed: `bash scripts/test.sh`
+(23 Rust tests and all synthetic Swift tests), clean universal
+`ARCHS='arm64 x86_64' scripts/package.sh` produced universal app and engine
+slices without `Library/SystemExtensions`, signature and plist checks passed
+and `hdiutil verify` passed. CI/release for `0.3.0` pending.
 
 Files now remembers automatic mounting per phone. Manual eject lasts until
 the next connection. Added a driver-free preview, native Core Media I/O

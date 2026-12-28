@@ -1,3 +1,9 @@
+## 0.3.0 (3)
+
+- Gokturk Camera sistem uzantısı kaldırıldı. Telefon kamerası önizlemesi çalışmaya devam ediyor; görüntülü görüşmeler için OBS Virtual Camera çıkışı kullanılabilir.
+
+macOS 14 veya üzeri gerekir. Bu sürüm ad hoc imzalıdır ve Apple tarafından noter onayından geçmemiştir.
+
 ## 0.2.0 (2)
 
 - Telefon depolamasını Finder’da ağ diski olarak açabilir ve telefon bağlandığında otomatik olarak bağlayabilirsiniz.
