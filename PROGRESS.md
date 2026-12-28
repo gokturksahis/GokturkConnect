@@ -36,8 +36,11 @@ pinned toolchain until its 20-minute job timeout. After the change,
 `bash scripts/test.sh` passed (23 Rust tests and all synthetic Swift tests),
 universal `ARCHS='arm64 x86_64' scripts/package.sh` produced a DMG with
 universal app, engine and camera extension slices, signature/plist checks
-passed and `hdiutil verify` passed. A fresh CI run and published release are
-still pending.
+passed and `hdiutil verify` passed. GitHub Actions run 52327905426 then
+passed both the native job (Rust tests, synthetic Swift tests, universal
+Release build, signature/arch/plist verification and packaging) and the
+publish job. Release `v0.2.0` was created from commit `793b32b` with
+`GokturkConnect-v0.2.0-universal.dmg` and its SHA-256 sidecar.
 
 ### Network drive and camera extension — 2026-12-28
 
