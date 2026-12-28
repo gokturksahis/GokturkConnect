@@ -51,7 +51,9 @@ again after recompilation. Do not delete a Keychain item to fix access errors.
 **Finder:** In Files, use Open in Finder. Grant storage access in NectarLink
 and enable storage for that phone on the Mac. This is the phone's live
 storage, not a copy: editing, moving and deleting files affect the phone.
-Use Eject when finished. No macFUSE or Finder extension is needed.
+Enable **Mount as a network drive when connected** to mount this phone silently
+under `~/GokturkConnect Drives` on future connections. Eject keeps it offline until the next connection or
+manual open. No macFUSE or Finder extension is needed.
 
 **Remote connection:** Pair on the same network first. Enable Settings →
 Remote Connection → Connect over the internet on the Mac and Settings →
@@ -60,12 +62,28 @@ unrestricted battery use for background reconnection. Use Relay Servers to
 test, change or add relays. Data stays encrypted; relays can see endpoint IPs.
 Storage over a relay requires separate access on both sides.
 
-**Webcam:** Requires the installed, enabled OBS Studio camera extension on
-macOS. Open Webcam, select rear/front and 720p/1080p, start and accept the
-request in Android NectarLink. Choose **OBS Virtual Camera** in the video
-app. Keep the Webcam page open (minimizing is fine). Change lens or resolution
-while streaming; the header shows the format reported by Android.
-Do not run OBS's own virtual camera output simultaneously.
+**Webcam:** Select rear/front and 720p/1080p, start and accept the request
+in Android NectarLink. Preview works without extra software. Keep the Webcam
+page open (minimizing is fine). Change lens or resolution while streaming;
+the header shows the format reported by Android.
+
+For standalone **Gokturk Camera**, build with an Apple Developer Program team
+that supports System Extensions (Personal Teams do not). The command below
+allows Xcode to register identifiers and create profiles in your team:
+
+```sh
+ARCHS='arm64 x86_64' bash scripts/package.sh CAMERA_SIGNING=TEAM \
+  CODE_SIGN_STYLE=Automatic 'CODE_SIGN_IDENTITY=Apple Development' \
+  DEVELOPMENT_TEAM=YOUR_TEAM_ID -allowProvisioningUpdates
+```
+
+The signed host uses `app.gokturk.connect` and the local build keeps
+`local.gokturkconnect.mac` and its preferences. Install the signed app in
+`/Applications`, open Webcam → Install Gokturk Camera, approve in System Settings
+and reopen the app. Select Gokturk Camera in your video app after streaming starts.
+If the native camera isn't installed, an existing OBS camera extension can be
+selected explicitly. Start the stream before selecting OBS Virtual Camera in
+the call menu. Do not run OBS's own output simultaneously.
 The video stays local to the Mac and the paired phone until another app
 uses the camera. Audio is selected separately in the video app.
 
@@ -127,12 +145,15 @@ or disk image bytes. Run `bash scripts/prepare.sh` before direct Cargo commands.
 ## GitHub Actions
 
 The **macOS** workflow runs on pushes to `main`, pull requests and manual
-dispatch. It uses hosted `macos-26`, `/Applications/Xcode.app` and the
+dispatch. It defaults to hosted `macos-26-intel` to avoid ARM64 runner
+shortages. Manual runs can select `macos-26` for native Apple Silicon tests.
+Both use `/Applications/Xcode.app` and the
 Rust version in `rust-toolchain.toml`. It prepares the pinned upstream tree
 before fetching locked dependencies, runs `scripts/test.sh` (local test
 nodes, Debug build and synthetic Swift fixtures), then checks a universal
 Release build for both architecture slices, ad hoc signing and plist syntax.
-The optional Finder mount and OBS camera tests are disabled.
+CI skips `TEST_FINDER_MOUNT=1` and `TEST_OBS_CAMERA=1`. The latter publishes
+a red fixture to OBS Virtual Camera; run only outside calls.
 
 CI has read-only repository access and does not package or upload binaries
 or create releases. A passing build does not validate source completeness
@@ -140,19 +161,15 @@ or dependency license coverage.
 
 ## Distribution
 
-Treat the DMG as a local build. Its `Source/` snapshot is incomplete:
-it omits the Xcode project, upstream `CHANGELOG.md` required by the core
-build script and the test fixture. Before sharing binaries (including CI
+Treat the DMG as a local build. Before sharing binaries (including CI
 artifacts), provide the complete matching Corresponding Source, build
 instructions and applicable dependency notices.
 
 The local build uses ad hoc signing. Developer ID distribution needs an Apple
 Developer account, stable bundle identifiers, hardened runtime, signing the
 embedded library and app, notarization and stapling. Downloaded ad hoc builds
-may be blocked by Gatekeeper. No system camera, virtual audio driver or Finder
-extension is installed. A Core Media I/O camera extension requires appropriate
-signing, system-extension installation entitlement and user approval; the
-pinned camera feature also has a platform constraint. This is a non-sandboxed
+may be blocked by Gatekeeper. The embedded Core Media I/O extension is
+inactive until signed and approved. This is a non-sandboxed
 desktop build. No analytics, advertising or new cloud service.
 
 [Architecture](docs/ARCHITECTURE.md) · [Third-party notices](THIRD_PARTY.md)

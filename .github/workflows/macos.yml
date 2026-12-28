@@ -4,13 +4,25 @@ name: macOS
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner (both build a universal app)
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-26
+
+concurrency:
+  group: macos-${{ github.event_name }}-${{ github.ref }}-${{ inputs.runner || 'macos-26-intel' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   native:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
@@ -44,10 +56,11 @@ jobs:
       - name: Verify app signature, both architecture slices and property lists
         run: |
           app=build/Build/Products/Release/GokturkConnect.app/Contents
+          camera="$app/Library/SystemExtensions/app.gokturk.connect.camera.systemextension/Contents"
           codesign --verify --deep --strict "${app%/Contents}"
-          for binary in "$app/MacOS/GokturkConnect" "$app/Frameworks/libgokturk.dylib"; do
+          for binary in "$app/MacOS/GokturkConnect" "$app/Frameworks/libgokturk.dylib" "$camera/MacOS/app.gokturk.connect.camera"; do
             archs=$(lipo -archs "$binary")
             grep -qw arm64 <<< "$archs"
             grep -qw x86_64 <<< "$archs"
           done
-          plutil -lint "$app/Info.plist" App/*.lproj/*.strings
+          plutil -lint "$app/Info.plist" "$camera/Info.plist" Signing/*.entitlements App/*.lproj/*.strings
